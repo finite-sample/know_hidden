@@ -237,8 +237,3 @@ anes_probe_table <- function(dir = raw_dir) summarise_anes_probe(anes_long(dir))
 naes_probe_table <- function(dir = raw_dir) {
   attach_fielding(summarise_probe(naes_long(dir)))
 }
-
-write_probe_tables <- function(dir = raw_dir, out = table_dir) {
-  readr::write_csv(anes_probe_table(dir), file.path(out, "anes_probe.csv"), na = "")
-  readr::write_csv(naes_probe_table(dir), file.path(out, "naes_probe.csv"), na = "")
-}

@@ -1,6 +1,6 @@
 z <- qnorm(0.975)
 
-cue <- read_tab("cue_effects.csv") |>
+cue <- read_result("cue_effects.rds") |>
   dplyr::filter(measure == "correct") |>
   dplyr::mutate(
     lower = difference - z * std_error, upper = difference + z * std_error,
@@ -20,7 +20,7 @@ cue_plot <- ggplot2::ggplot(cue, ggplot2::aes(difference, row, colour = pooled))
   ggplot2::theme(strip.text = ggplot2::element_text(hjust = 0))
 save_evidence(cue_plot, "cue")
 
-formats <- read_tab("mc_vs_scale.csv") |>
+formats <- read_result("mc_vs_scale.rds") |>
   dplyr::transmute(
     study, item,
     mc_correct_estimate = mc_correct, mc_correct_se = mc_se,

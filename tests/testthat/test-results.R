@@ -1,7 +1,7 @@
 root <- normalizePath(file.path(testthat::test_path(), "..", ".."))
 old_wd <- setwd(root)
 withr::defer(setwd(old_wd), testthat::teardown_env())
-source("scripts/00_config.R", local = TRUE)
+source("R/config.R", local = TRUE)
 for (module in c("sources.R", "coding.R", "analysis.R", "probes.R", "corpus.R", "paper.R")) {
   source(project_file("R", module), local = TRUE)
 }

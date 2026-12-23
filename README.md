@@ -58,10 +58,10 @@ The manuscript needs XeLaTeX and latexmk. Every number in the text comes from
 | `docs/probe_items.csv` | ANES and NAES probe items: wording, fielding dates, answer keys and sources |
 | `docs/naes_probe.csv` | Item-level NAES summaries (the NAES microdata may not be redistributed) |
 | `docs/citations.csv` | How each cited work was checked |
-| `R/` | Reusable data, coding, estimation, probe, corpus, and output functions; the numbered original-data extractor described below. |
-| `scripts/` | Configuration and numbered execution stages, listed below. |
+| `R/` | Reusable data, coding, estimation, probe, corpus, and output functions, configuration, and theme. |
+| `scripts/` | Numbered execution stages and optional survey extraction, listed below. |
 | `data/derived/` | Generated intermediate data; ignored by Git. |
-| `tabs/open_answers.csv` | Every distinct open-ended answer with its code, for review |
+| `data/derived/open_answers.rds` | Every distinct open-ended answer with its code, for review |
 | `ms/` | `main.tex`, `references.bib`, and the compiled `main.pdf` |
 | `tests/testthat/` | Coding-rule unit tests, reproductions of earlier numbers where the codings should agree, and privacy checks |
 
@@ -71,16 +71,16 @@ The manuscript needs XeLaTeX and latexmk. Every number in the text comes from
 
 | File | Purpose |
 |---|---|
-| `scripts/00_config.R` | Paths, source hashes, labels, colors, `theme_paper()`, figure sizes, and `table_style`. |
+| `R/config.R`, `R/theme.R` | Paths, source hashes, labels, colors, `theme_paper()`, figure sizes, and `table_style`. |
 | `scripts/01_prepare_data.R` | Verify and read source data, recode probe responses, and save `data/derived/prepared_data.rds`. |
-| `scripts/02_estimate.R` | Read the prepared data and write estimates to `tabs/*.csv`. |
+| `scripts/02_estimate.R` | Read the prepared data and write estimates to `data/derived/*.rds`. |
 | `scripts/03_figures.R` | Read the estimates and write PDF and PNG figures to `figs/`. |
-| `scripts/04_tables.R` | Generate LaTeX tables, manuscript numbers, and `tabs/style.tex`. |
+| `scripts/04_tables.R` | Generate LaTeX tables with `kableExtra::kbl()`, manuscript numbers, and `tabs/style.tex`. |
 | `scripts/99_run_all.R` | Run all stages in order. |
 
-Plot and table defaults live in `00_config.R`. The manuscript applies the generated `\TableStyle` to each table. Reusable functions stay in the named `R/` modules so tests can call them directly.
+Plot and table defaults live in `R/config.R` and `R/theme.R`. The manuscript applies the generated `\TableStyle` to each table. Reusable functions stay in the named `R/` modules so tests can call them directly.
 
-`R/01_extract_public_polls.R` rebuilds the survey extracts from the original ANES and NAES files; its header gives the command and required inputs. It is not loaded by the public analysis or tests. The public pipeline uses the committed NAES summaries when the restricted microdata are absent and writes the selected summaries to `tabs/naes_probe.csv`. With the restricted extracts available locally, it recomputes those summaries. Neither path overwrites the source documentation. The two NAES microdata tests are skipped when those files are absent.
+`scripts/00_extract_public_polls.R` rebuilds the survey extracts from the original ANES and NAES files; its header gives the command and required inputs. It is not loaded by the public analysis or tests. The public pipeline uses the committed NAES summaries when the restricted microdata are absent and writes the selected summaries to `data/derived/naes_probe.rds`. With the restricted extracts available locally, it recomputes those summaries. Neither path overwrites the source documentation. The two NAES microdata tests are skipped when those files are absent.
 
 <!-- adjacent:start -->
 

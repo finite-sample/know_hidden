@@ -18,6 +18,8 @@ Imports:
     dplyr,
     forcats,
     ggplot2,
+    kableExtra,
+    knitr,
     lubridate,
     purrr,
     readr,

@@ -55,14 +55,3 @@ measure_labels <- c(
   scale_known = "Confidence scale: certain and ranked first",
   mc_corrected = "Multiple choice, corrected for guessing", mc_correct = "Multiple choice"
 )
-measure_colours <- c(mc_correct = "grey55", mc_corrected = "grey20", scale_known = "#08519C")
-theme_paper <- function() {
-  ggplot2::theme_minimal(base_size = 11, base_family = "sans") +
-    ggplot2::theme(
-      panel.grid.minor = ggplot2::element_blank(),
-      panel.grid.major.y = ggplot2::element_blank(),
-      strip.text = ggplot2::element_text(face = "bold"),
-      plot.caption = ggplot2::element_text(hjust = 0),
-      plot.title.position = "plot"
-    )
-}

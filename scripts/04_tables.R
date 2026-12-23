@@ -6,8 +6,8 @@ label_study <- \(x) unname(study_labels[x])
 blank_repeats <- \(x) dplyr::if_else(x == dplyr::lag(x, default = ""), "", x)
 
 # Identification by name and by photo.
-shares <- read_tab("identification_shares.csv")
-effects <- read_tab("cue_effects.csv")
+shares <- read_result("identification_shares.rds")
+effects <- read_result("cue_effects.rds")
 cue_rows <- effects |>
   dplyr::filter(measure %in% c("correct", "lenient")) |>
   dplyr::select(study, item, measure, difference, std_error) |>
@@ -33,7 +33,7 @@ write_table(cue_rows, file.path(table_dir, "cue.tex"), "llrrrr", c(
 ))
 
 # Open-ended versus multiple choice.
-forms <- read_tab("open_closed.csv")
+forms <- read_result("open_closed.rds")
 form_levels <- forms |>
   dplyr::filter(!is.na(form)) |>
   dplyr::select(study, item, form, correct, dk, corrected, n) |>
@@ -58,7 +58,7 @@ write_table(
 )
 
 # Multiple-choice follow-ups to open-ended identification items.
-probes <- read_tab("probe_gains.csv") |>
+probes <- read_result("probe_gains.rds") |>
   dplyr::mutate(
     study = factor(study, names(study_labels)), item = factor(item, names(item_labels)),
     cue = factor(cue, c("name", "photo"))
@@ -79,7 +79,7 @@ write_table(
 )
 
 # DK-encouraging versus DK-discouraging instructions.
-dk <- read_tab("dk_orientation.csv")
+dk <- read_result("dk_orientation.rds")
 dk_levels <- dk |>
   dplyr::filter(!is.na(dk_arm)) |>
   dplyr::select(study, item, dk_arm, correct, dk) |>
@@ -102,14 +102,12 @@ dk_rows <- dplyr::full_join(dk_levels, dk_diff, by = c("study", "item")) |>
   )
 write_table(
   dk_rows, file.path(table_dir, "dk.tex"), "llrrrrrrr",
-  c(
-    "Sample", "Deficit under", "\\multicolumn{2}{c}{Correct}", "\\multicolumn{2}{c}{DK}",
-    "\\multicolumn{3}{c}{Discouraging $-$ encouraging}\\\\ & & Enc. & Disc. & Enc. & Disc. & Correct & DK & Corr."
-  )
+  c("Sample", "Deficit under", "Enc.", "Disc.", "Enc.", "Disc.", "Correct", "DK", "Corr."),
+  groups = c(" " = 2, "Correct" = 2, "DK" = 2, "Discouraging $-$ encouraging" = 3)
 )
 
 # Multiple choice versus a confidence scale.
-formats <- read_tab("mc_vs_scale.csv") |>
+formats <- read_result("mc_vs_scale.rds") |>
   dplyr::mutate(study = factor(study, names(study_labels)), item = factor(item, names(item_labels))) |>
   dplyr::arrange(study, item) |>
   dplyr::transmute(
@@ -125,7 +123,7 @@ write_table(
 )
 
 # Reasons given for multiple-choice answers.
-reasons <- read_tab("reasons.csv") |>
+reasons <- read_result("reasons.rds") |>
   dplyr::mutate(item = factor(item, c("bush_deficit", "aca_providers", "travel_ban")), outcome = factor(
     outcome,
     c("correct", "incorrect")
@@ -149,7 +147,7 @@ write_table(
 )
 
 # Design features of the ANES knowledge items.
-features <- read_tab("knowledge_item_features.csv")
+features <- read_result("knowledge_item_features.rds")
 feature_labels <- c(
   explicit_dk = "Explicit DK option", dk_probe = "Interviewer probes DKs",
   srew = "Opinion-inviting wording", dyt = "\\quad ``Do you think''", wwys = "\\quad ``Would you say''",
@@ -177,8 +175,8 @@ write_table(
 
 # Repeat asks of don't-know answers in the ANES and NAES.
 public_probes <- dplyr::bind_rows(
-  read_tab("anes_probe.csv") |> dplyr::filter(key %in% c("anes", "strict"), item != "average"),
-  read_tab("naes_probe.csv") |>
+  read_result("anes_probe.rds") |> dplyr::filter(key %in% c("anes", "strict"), item != "average"),
+  read_result("naes_probe.rds") |>
     dplyr::filter(key %in% c("verified", "codebook"), !is.na(correct_before)) |>
     dplyr::filter(!(item %in% c("repeal_wealthy", "repeal_all") & key == "codebook"))
 )
@@ -203,13 +201,13 @@ pooled_cols <- \(m) paste0(c("difference_", "std_error_"), m)
 form_pooled <- \(s, m) form_diff[form_diff$study == s & form_diff$item == "pooled", pooled_cols(m)]
 dk_pooled <- \(s, m) dk_diff[dk_diff$study == s & dk_diff$item == "pooled", pooled_cols(m)]
 share_of <- \(s, i, c, col) shares[[col]][shares$study == s & shares$item == i & shares$cue == c]
-gap_tab <- read_tab("mc_vs_scale.csv")
-reason_tab <- read_tab("reasons.csv")
+gap_tab <- read_result("mc_vs_scale.rds")
+reason_tab <- read_result("reasons.rds")
 reason_share <- \(i, o, r) reason_tab$share[reason_tab$item == i & reason_tab$outcome == o & reason_tab$reason == r]
-probe_tab <- read_tab("probe_gains.csv")
+probe_tab <- read_result("probe_gains.rds")
 feature <- \(f, s = "Combined") features$share[features$feature == f & features$survey == s]
-samples <- read_tab("samples.csv")
-partial_share <- read_tab("identification_shares.csv") |>
+samples <- read_result("samples.rds")
+partial_share <- read_result("identification_shares.rds") |>
   dplyr::summarise(partial = sum(partial * n) / sum(n), .by = study)
 point_se <- \(x) c(signed(x[[1]]), p0(x[[2]]))
 
