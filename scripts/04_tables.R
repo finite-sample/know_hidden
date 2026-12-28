@@ -75,7 +75,7 @@ probes <- read_result("probe_gains.rds") |>
   )
 write_table(
   probes, file.path(table_dir, "probes.tex"), "lllrrrrrr",
-  c("Sample", "Figure", "Cue", "$n$", "Open", "Asked MC", "Gain", "Corr. gain", "Open + corr.")
+  c("Sample", "Figure", "Cue", "$n$", "Open", "MC recorded", "Gain", "Corr. gain", "Open + corr.")
 )
 
 # DK-encouraging versus DK-discouraging instructions.

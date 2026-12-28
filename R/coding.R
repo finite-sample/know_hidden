@@ -10,8 +10,8 @@ normalize_answer <- function(x) {
 
 # Every open-ended answer is coded the same way in every sample. For an office,
 # naming the office is correct and the right institution without the office (a
-# senator rather than the majority leader) is partial. A blank or an explicit
-# "don't know" is dk; anything else is incorrect.
+# senator rather than the majority leader) is partial except that Napolitano's department suffices.
+# A blank or an explicit "don't know" is dk; anything else is incorrect.
 code_open <- function(answer, item, year, codes = read_open_codes()) {
   text <- normalize_answer(answer)
   rules <- dplyr::filter(codes, .data$item == .env$item, .data$year %in% c(as.character(.env$year), "any"))
