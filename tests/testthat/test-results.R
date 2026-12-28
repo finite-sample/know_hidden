@@ -42,6 +42,14 @@ test_that("the 2010 multiple-choice probe went only to blank open-ended answers"
   expect_true(all(is.na(probe$answer[!is.na(probe$mc_outcome)])))
 })
 
+test_that("the MC column counts recorded responses after an open miss within each arm", {
+  for (probe in list(mc_probe_2010(panel), mc_probe_2017(mturk))) {
+    gains <- probe_gains(probe)
+    expect_equal(sum(gains$n), nrow(probe))
+    expect_equal(sum(gains$n * gains$probed), sum(probe$code != "correct" & !is.na(probe$mc)))
+  }
+})
+
 test_that("reasons are tabulated only for respondents who were asked", {
   r <- reasons(mturk)
   expect_equal(sum(r$item == "bush_deficit"), sum(mturk$probe == "closed"))

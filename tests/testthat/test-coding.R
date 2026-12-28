@@ -30,6 +30,10 @@ test_that("offices are correct, the institution alone partial, other offices inc
   ))
 })
 
+test_that("the department alone counts for Napolitano", {
+  expect_codes(c("Homeland Security", "Department of Homeland Security", "DHS"), "napolitano", 2010, rep("correct", 3))
+})
+
 test_that("hedges that include the right office count, misspellings count", {
   expect_codes(c("president or prime minister of france", "prime minister of france"), "sarkozy", 2010, c(
     "correct",
@@ -68,6 +72,11 @@ test_that("the guessing correction removes the expected lucky hits", {
   expect_equal(mean(corrected_score(outcome, 4)), 0.2)
   # Pure random guessing among k options has an expected corrected score of zero.
   expect_equal(corrected_score("correct", 5) * 1 / 5 + corrected_score("incorrect", 5) * 4 / 5, 0)
+})
+
+test_that("missing ratings express no certainty even when only the right option is rated", {
+  ratings <- tibble::tibble(right = c(10, NA, 9), w1 = NA_real_, w2 = NA_real_)
+  expect_equal(scale_outcomes(ratings, "right", c("w1", "w2"))$known, c(TRUE, FALSE, FALSE))
 })
 
 test_that("scale knowledge requires certainty and a unique top rating", {
