@@ -87,10 +87,10 @@ Plot and table defaults live in `R/config.R` and `R/theme.R`. The manuscript app
 ## 🔗 Adjacent Repositories
 
 - [finite-sample/know_casablanca](https://github.com/finite-sample/know_casablanca) — The Waters of Casablanca: On Political Misinformation \(Luskin and Sood\). Data, code, and manuscript.
-- [finite-sample/know_pgap_review](https://github.com/finite-sample/know_pgap_review) — Replication Materials For "A Gap in Our Understanding? Reconsidering the Evidence for Partisan Knowledge Gaps"
+- [finite-sample/know_pgap_review](https://github.com/finite-sample/know_pgap_review) — Replication materials for "A Gap in Our Understanding? Reconsidering the Evidence for Partisan Knowledge Gaps" \(Quarterly Journal of Political Science, 2023\)
 - [finite-sample/know_misinfo_misinfo](https://github.com/finite-sample/know_misinfo_misinfo) — Misinformation about Misinformation? Of Headlines and Survey Design \(Luskin, Sood, Park, Blank\)
+- [finite-sample/know_serious](https://github.com/finite-sample/know_serious) — Replication materials for "You Cannot be Serious: The Impact of Accuracy Incentives on Partisan Bias in Reports of Economic Perceptions" \(Quarterly Journal of Political Science, 2015\)
 - [finite-sample/know_pgap_cues](https://github.com/finite-sample/know_pgap_cues) — Partisan cues and evaluations of the same economic information \(Roush and Sood\)
-- [finite-sample/know_gains](https://github.com/finite-sample/know_gains) — Measuring Learning in Informative Processes \(Luskin, Helfer, Sood\)
 
 _Powered by [Adjacent](https://github.com/gojiplus/adjacent)_
 
